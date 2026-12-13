@@ -131,6 +131,11 @@
   .tile.empty { visibility: hidden; pointer-events: none; }
   .tile.new { animation: wordIn .35s cubic-bezier(.3,1.5,.5,1); }
 
+  .timer { font-weight: 800; font-size: 17px; min-width: 58px; text-align: right; font-variant-numeric: tabular-nums; }
+  .timer.hurry { color: var(--bad); animation: pulse .5s infinite alternate; }
+  .timer.minus { animation: shake .4s; color: var(--bad); }
+  @keyframes pulse { to { transform: scale(1.15); } }
+
   .flash { position: fixed; inset: 0; pointer-events: none; opacity: 0; }
   .flash.good { background: radial-gradient(circle at 50% 70%, rgba(43,182,115,.25), transparent 70%); animation: flash .5s; }
   .flash.bad { background: radial-gradient(circle at 50% 70%, rgba(229,72,77,.22), transparent 70%); animation: flash .5s; }
@@ -156,6 +161,12 @@
   <div class="toggle" id="modeToggle">
     <button data-mode="match">🧩 Paare finden</button>
     <button data-mode="quiz">Eins aus vier</button>
+  </div>
+
+  <h2 id="timeTitle">Uhr</h2>
+  <div class="toggle" id="timeToggle">
+    <button data-timed="0">Ohne Uhr</button>
+    <button data-timed="1">⏱️ Auf Zeit</button>
   </div>
 
   <h2 id="dirTitle">Richtung</h2>
@@ -190,6 +201,7 @@
   <div class="topbar">
     <button class="icon-btn" id="quitBtn2" aria-label="Zurück">✕</button>
     <div class="progress"><div id="bar2"></div></div>
+    <div class="timer hidden" id="timer">⏱ 0</div>
     <div class="streak" id="streak2">🔥 0</div>
   </div>
   <p class="q-label" style="text-align:center;margin:22px 0 14px">Tipp die Paare an, die zusammengehören</p>
@@ -255,11 +267,16 @@ const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) {
 
 let dir = localStorage.getItem("vok-dir") || "es-de";
 let mode = localStorage.getItem("vok-mode") || "match";
+let timed = localStorage.getItem("vok-timed") === "1";
+let timerId = null;
 let state = null; // aktuelle Runde
 
 // ---------- Start-Bildschirm ----------
 function renderHome() {
   document.querySelectorAll("#modeToggle button").forEach((b) => b.classList.toggle("on", b.dataset.mode === mode));
+  $("timeTitle").classList.toggle("hidden", mode !== "match");
+  $("timeToggle").classList.toggle("hidden", mode !== "match");
+  document.querySelectorAll("#timeToggle button").forEach((b) => b.classList.toggle("on", (b.dataset.timed === "1") === timed));
   $("dirTitle").classList.toggle("hidden", mode !== "quiz");
   $("dirToggle").classList.toggle("hidden", mode !== "quiz");
   document.querySelectorAll("#dirToggle button").forEach((b) => b.classList.toggle("on", b.dataset.dir === dir));
@@ -272,8 +289,15 @@ function renderHome() {
 function listButton(name, count, idx, all) {
   const b = document.createElement("button");
   b.className = "list-btn" + (all ? " all" : "");
-  const best = localStorage.getItem("vok-best-" + mode + idx);
-  b.innerHTML = `<span>${name}</span><small>${count} Wörter${best ? " · ⭐ " + best + "%" : ""}</small>`;
+  let rec = "";
+  if (mode === "match" && timed) {
+    const t = localStorage.getItem("vok-time-" + idx);
+    if (t) rec = " · ⏱ " + fmt(+t);
+  } else {
+    const best = localStorage.getItem("vok-best-" + mode + idx);
+    if (best) rec = " · ⭐ " + best + "%";
+  }
+  b.innerHTML = `<span>${name}</span><small>${count} Wörter${rec}</small>`;
   b.onclick = () => startRound(idx);
   return b;
 }
@@ -281,6 +305,11 @@ $("dirToggle").onclick = (e) => {
   const d = e.target.dataset.dir;
   if (!d) return;
   dir = d; localStorage.setItem("vok-dir", d); renderHome();
+};
+$("timeToggle").onclick = (e) => {
+  const t = e.target.dataset.timed;
+  if (t === undefined) return;
+  timed = t === "1"; localStorage.setItem("vok-timed", t); renderHome();
 };
 $("modeToggle").onclick = (e) => {
   const m = e.target.dataset.mode;
@@ -300,6 +329,7 @@ function startMatch(idx) {
     idx, total: words.length, solved: 0, firstTryRight: 0, wrong: new Map(), streak: 0,
     pending: shuffle(words).map((w) => ({ w, missed: false })),
     L: Array(SLOTS).fill(null), R: Array(SLOTS).fill(null), sel: null, busy: false,
+    timed, timeUp: false, done: false,
   };
   for (const side of ["L", "R"]) {
     const col = $("col" + side);
@@ -313,8 +343,38 @@ function startMatch(idx) {
   }
   $("streak2").textContent = "🔥 0";
   $("bar2").style.width = "0";
+  $("timer").classList.toggle("hidden", !timed);
+  $("streak2").classList.toggle("hidden", timed);
   show("match");
   refill(true);
+  if (timed) startTimer(words.length * 3000 + 10000);
+}
+
+// ---------- Uhr ----------
+const fmt = (ms) => (ms / 1000).toFixed(1).replace(".", ",") + " s";
+function startTimer(ms) {
+  stopTimer();
+  state.start = Date.now();
+  state.deadline = state.start + ms;
+  const el = $("timer");
+  el.className = "timer";
+  timerId = setInterval(() => {
+    const left = state.deadline - Date.now();
+    el.textContent = "⏱ " + Math.max(0, Math.ceil(left / 1000));
+    el.classList.toggle("hurry", left < 5000);
+    if (left <= 0) {
+      stopTimer();
+      state.timeUp = true; state.busy = true;
+      buzz([80, 50, 80]);
+      setTimeout(finish, 300);
+    }
+  }, 100);
+}
+function stopTimer() { clearInterval(timerId); timerId = null; }
+function minusTime(ms) {
+  state.deadline -= ms;
+  const el = $("timer");
+  el.classList.remove("minus"); void el.offsetWidth; el.classList.add("minus");
 }
 const tileEl = (side, i) => $("col" + side).children[i];
 
@@ -378,6 +438,7 @@ function tapTile(side, i) {
     $("streak2").textContent = "🔥 " + state.streak;
     $("bar2").style.width = (state.solved / state.total) * 100 + "%";
     state.L[li] = null; state.R[ri] = null;
+    if (state.solved === state.total && state.timed) { stopTimer(); state.used = Date.now() - state.start; }
     setTimeout(() => {
       tl.classList.add("gone"); tr.classList.add("gone");
       setTimeout(() => { drawTile("L", li); drawTile("R", ri); refill(false); }, 250);
@@ -388,11 +449,12 @@ function tapTile(side, i) {
     state.streak = 0;
     $("streak2").textContent = "🔥 0";
     [a, b].forEach((p) => { p.missed = true; state.wrong.set(p.w[0], p.w); });
+    if (state.timed) minusTime(3000);
     state.busy = true;
     setTimeout(() => { tl.classList.remove("bad"); tr.classList.remove("bad"); state.busy = false; }, 500);
   }
 }
-$("quitBtn2").onclick = () => { renderHome(); show("home"); };
+$("quitBtn2").onclick = () => { stopTimer(); renderHome(); show("home"); };
 
 // ---------- Eins aus vier ----------
 function startQuiz(idx) {
@@ -486,6 +548,10 @@ function bumpStreak() {
 }
 
 function finish() {
+  if (state.done) return;
+  state.done = true;
+  stopTimer();
+  if (state.timed) return finishTimed();
   const pct = Math.round((state.firstTryRight / state.total) * 100);
   const key = "vok-best-" + mode + state.idx;
   const best = +(localStorage.getItem(key) || 0);
@@ -503,6 +569,33 @@ function finish() {
   } else wl.classList.add("hidden");
   show("done");
   if (pct >= 80) confetti();
+}
+function finishTimed() {
+  const wl = $("wrongList");
+  const showWrong = () => {
+    if (state.wrong.size) {
+      wl.innerHTML = "<h2 style='margin:12px 0 4px'>Diese üben</h2>" +
+        [...state.wrong.values()].map(([es, de]) => `<div><b>${es}</b> = ${de}</div>`).join("");
+      wl.classList.remove("hidden");
+    } else wl.classList.add("hidden");
+  };
+  if (state.timeUp) {
+    $("resEmoji").textContent = "⏰";
+    $("resScore").textContent = "Zeit um!";
+    $("resText").textContent = `${state.solved} von ${state.total} Paaren geschafft. Probier's nochmal!`;
+    showWrong(); show("done");
+    return;
+  }
+  const key = "vok-time-" + state.idx;
+  const best = +(localStorage.getItem(key) || 0);
+  const record = !best || state.used < best;
+  if (record) localStorage.setItem(key, Math.round(state.used));
+  $("resEmoji").textContent = record ? "🏆" : "⚡";
+  $("resScore").textContent = fmt(state.used);
+  $("resText").textContent = (record && best ? "Neue Bestzeit! · " : best ? `Bestzeit: ${fmt(best)} · ` : "") +
+    `${state.firstTryRight} von ${state.total} beim ersten Mal richtig`;
+  showWrong(); show("done");
+  confetti();
 }
 $("againBtn").onclick = () => startRound(state.idx);
 $("homeBtn").onclick = () => { renderHome(); show("home"); };
