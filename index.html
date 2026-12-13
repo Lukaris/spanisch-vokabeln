@@ -52,6 +52,8 @@
   .list-btn:active { transform: scale(.97); }
   .list-btn.all { background: var(--accent); border-color: var(--accent); color: #fff; }
   .list-btn.all small { color: #ffe3d6; }
+  .list-btn.group { background: #fff3e0; border-color: #ffd9a8; }
+  #lists h2 { margin-top: 26px; }
 
   .toggle { display: flex; background: #f3e8db; border-radius: 14px; padding: 4px; }
   .toggle button {
@@ -129,6 +131,10 @@
   .tile.bad { background: var(--bad); border-color: #b8353a; color: #fff; animation: shake .4s; }
   .tile.gone { opacity: 0; transform: scale(.6); pointer-events: none; }
   .tile.empty { visibility: hidden; pointer-events: none; }
+  .tile.long { font-size: 15px; }
+  .tile.xlong { font-size: 13px; }
+  .q-word.long { font-size: 28px; }
+  .answer.long { font-size: 16px; }
   .tile.new { animation: wordIn .35s cubic-bezier(.3,1.5,.5,1); }
 
   .timer { font-weight: 800; font-size: 17px; min-width: 58px; text-align: right; font-variant-numeric: tabular-nums; }
@@ -155,7 +161,7 @@
 <!-- ============ START ============ -->
 <section class="screen active" id="home">
   <h1>¡Vokabeln<span>!</span></h1>
-  <p class="sub">Tipp auf eine Liste und los geht's.</p>
+  <p class="sub">SA am 14.12. – ¡Suerte, David! 🍀</p>
 
   <h2>Spiel</h2>
   <div class="toggle" id="modeToggle">
@@ -232,30 +238,473 @@
    Neue Listen einfach oben dazuschreiben.
    ========================================================= */
 const LISTEN = [
+  // ================= UNIDAD 1 / 1A =================
   {
-    name: "Beispiel: Tiere",
+    gruppe: "Unidad 1A – Wohnen",
+    name: "Wohnung & Möbel",
     woerter: [
-      ["el perro", "der Hund"],
-      ["el gato", "die Katze"],
-      ["el caballo", "das Pferd"],
-      ["el pájaro", "der Vogel"],
-      ["el pez", "der Fisch"],
-      ["la vaca", "die Kuh"],
-      ["el ratón", "die Maus"],
-      ["el conejo", "das Kaninchen"],
+      ["la vivienda", "die Wohnung"],
+      ["el estudio", "die Einzimmerwohnung"],
+      ["el chalé / el chalet", "das Einfamilienhaus, Ferienhaus"],
+      ["el apartamento", "das Apartment"],
+      ["la caravana", "der Wohnwagen"],
+      ["la granja", "der Bauernhof"],
+      ["la alfombra", "der Teppich"],
+      ["la ventana", "das Fenster"],
+      ["el armario", "der Kasten, Schrank"],
+      ["el sofá", "das Sofa"],
+      ["el horno", "der Backofen"],
+      ["la bañera", "die Badewanne"],
+      ["la estantería", "das Regal"],
+      ["el televisor", "der Fernseher"],
+      ["la puerta", "die Tür"],
+      ["la silla", "der Sessel, Stuhl"],
+      ["la mesa", "der Tisch"],
+      ["el lavabo", "das Waschbecken"],
+      ["la planta", "die Pflanze"],
+      ["la cama", "das Bett"],
+      ["el sillón", "das Fauteuil"],
+      ["la nevera / el frigorífico", "der Kühlschrank (Spanien)"],
+      ["el refrigerador / la heladera", "der Kühlschrank (Lateinamerika)"],
+      ["la mesilla de noche", "das Nachtkästchen"],
     ],
   },
   {
-    name: "Beispiel: Schule",
+    gruppe: "Unidad 1A – Wohnen",
+    name: "Zimmer & Haus",
     woerter: [
-      ["el libro", "das Buch"],
-      ["el cuaderno", "das Heft"],
-      ["el lápiz", "der Bleistift"],
-      ["la mesa", "der Tisch"],
-      ["la silla", "der Stuhl"],
-      ["el profesor", "der Lehrer"],
-      ["la mochila", "der Rucksack"],
-      ["la pizarra", "die Tafel"],
+      ["el hogar", "das Zuhause"],
+      ["el dormitorio", "das Schlafzimmer"],
+      ["el salón", "das Wohnzimmer"],
+      ["la cocina", "die Küche"],
+      ["el cuarto de baño", "das Badezimmer"],
+      ["el sótano", "der Keller"],
+      ["el garaje", "die Garage"],
+      ["el desván", "der Dachboden"],
+      ["restaurar", "restaurieren"],
+      ["cerrar la puerta", "die Tür schließen"],
+      ["disfrutar", "genießen"],
+      ["el silencio", "die Ruhe, Stille"],
+      ["Menos es más.", "Weniger ist mehr."],
+      ["el lema", "das Motto"],
+      ["acogedor", "gemütlich"],
+      ["compartir", "teilen"],
+      ["mudarse", "umziehen"],
+      ["las afueras", "die Umgebung, der Stadtrand"],
+      ["el aseo", "die Toilette"],
+      ["el recibidor", "das Vorzimmer"],
+      ["el vestidor", "der Ankleideraum"],
+      ["el escritorio", "der Schreibtisch"],
+      ["la cómoda", "die Kommode"],
+      ["enseñar", "zeigen"],
+      ["pintar", "malen, ausmalen"],
+      ["cambiar de sitio", "umstellen"],
+      ["rectangular", "rechteckig"],
+      ["colocar", "stellen"],
+    ],
+  },
+  {
+    gruppe: "Unidad 1A – Wohnen",
+    name: "Wohnungsanzeigen",
+    woerter: [
+      ["el huésped", "der Gast"],
+      ["la evaluación", "die Bewertung"],
+      ["el alquiler", "die Miete"],
+      ["alquilar", "(ver)mieten"],
+      ["sin barreras arquitectónicas", "barrierefrei"],
+      ["amueblado", "möbliert"],
+      ["el electrodoméstico", "das Haushaltsgerät"],
+      ["la urbanización", "die Wohnsiedlung"],
+      ["el ascensor", "der Aufzug, Lift"],
+      ["la piscina comunitaria", "der Gemeinschaftspool"],
+      ["la planta, el piso", "der Stock(werk)"],
+      ["el piso compartido", "die Wohngemeinschaft"],
+      ["la(s) llave(s)", "der Schlüssel"],
+      ["el trastero", "der Abstellraum"],
+      ["estar bien comunicado/-a", "gut verbunden sein"],
+      ["el particular", "die Privatperson"],
+      ["el metro cuadrado", "der Quadratmeter"],
+      ["ser interior / exterior", "(nicht) zur Straße hin gelegen"],
+      ["el anuncio", "die (Wohnungs-)Anzeige"],
+      ["ahora mismo", "sofort"],
+      ["por semana / mes", "pro Woche / Monat"],
+      ["a partir de", "ab"],
+      ["la disponibilidad", "die Verfügbarkeit"],
+      ["la ubicación", "die Lage"],
+      ["ser apto/-a", "sich eignen"],
+      ["personas con movilidad reducida", "Menschen mit eingeschränkter Mobilität"],
+    ],
+  },
+  {
+    gruppe: "Unidad 1A – Wohnen",
+    name: "Einrichtung, Possessiv & Studium",
+    woerter: [
+      ["la lámpara", "die Lampe"],
+      ["el cuadro", "das Bild, Gemälde"],
+      ["la mesa de centro", "der Couchtisch"],
+      ["con respecto a", "in Bezug auf"],
+      ["el/la mío/-a", "meine/r/s"],
+      ["el/la tuyo/-a", "deine/r/s"],
+      ["el/la suyo/-a", "seine/r/s, ihre/r/s, Ihre/r/s"],
+      ["el/la nuestro/-a", "unsere/r/s"],
+      ["el/la vuestro/-a", "eure/r/s"],
+      ["el papel", "das Papier, der Zettel"],
+      ["la estancia", "der Aufenthalt"],
+      ["la carrera", "das Studium"],
+      ["el intercambio", "der Austausch"],
+      ["la facultad", "die Fakultät"],
+      ["el convenio", "die Vereinbarung"],
+      ["la formación", "die Ausbildung"],
+      ["el albergue juvenil", "die Jugendherberge"],
+      ["lo antes posible", "so bald wie möglich"],
+      ["negociar", "verhandeln"],
+      ["me resultó casi imposible", "war mir fast unmöglich"],
+      ["el cartel", "das Plakat"],
+      ["razonable", "vernünftig"],
+    ],
+  },
+  {
+    gruppe: "Unidad 1A – Wohnen",
+    name: "Arbeitsblatt: Describir una casa",
+    woerter: [
+      ["un barrio tranquilo", "eine ruhige Gegend"],
+      ["el sótano", "der Keller"],
+      ["el garaje", "die Garage"],
+      ["el desván", "der Dachboden"],
+      ["disfrutar de algo", "etwas genießen"],
+      ["acogedor/-a", "gemütlich"],
+      ["compartir piso", "eine Wohnung teilen"],
+      ["las afueras", "der Stadtrand"],
+      ["la urbanización", "die Wohnsiedlung"],
+      ["el jardín", "der Garten"],
+      ["luminoso/-a", "hell"],
+      ["el recibidor", "der Vorraum"],
+      ["el vestidor", "der Ankleideraum"],
+      ["la cómoda", "die Kommode"],
+      ["tener espacio", "Platz haben"],
+      ["el aparcamiento", "der Parkplatz"],
+      ["vista al mar", "der Meerblick"],
+      ["el piso compartido", "die Wohngemeinschaft"],
+      ["internet de alta velocidad", "schnelles Internet"],
+      ["la cama doble", "das Doppelbett"],
+      ["amueblado/-a", "möbliert"],
+      ["el ascensor", "der Aufzug"],
+      ["amplio/-a", "geräumig"],
+      ["primera / segunda / tercera planta", "erster / zweiter / dritter Stock"],
+      ["el trastero", "der Abstellraum"],
+      ["soleado/-a", "sonnig"],
+    ],
+  },
+
+  // ================= UNIDAD 1B / 1C =================
+  {
+    gruppe: "Unidad 1B & 1C – Früher",
+    name: "Unidad 1B",
+    woerter: [
+      ["¿Cómo era antes?", "Wie war es früher?"],
+      ["el pueblo fantasma", "die Geisterstadt, verlassene Stadt"],
+      ["se encuentra", "befindet sich"],
+      ["abandonado/-a", "verlassen"],
+      ["el estilo románico", "romanischer / vorgotischer Stil"],
+      ["la Edad Media", "das Mittelalter"],
+      ["oscuro/-a", "dunkel"],
+      ["en esa época", "damals"],
+      ["la calefacción", "die Heizung"],
+      ["el fuego", "das Feuer"],
+      ["cuidar", "hüten"],
+      ["la luz eléctrica", "künstliches / elektrisches Licht"],
+      ["a lo largo del siglo XX", "im Laufe des 20. Jh."],
+      ["migrar", "abwandern"],
+      ["convertirse en", "werden"],
+      ["el/la voluntario/-a", "der/die Freiwillige"],
+      ["la rehabilitación", "der Wiederaufbau"],
+      ["incluso", "sogar"],
+      ["escapar de", "fliehen, entkommen"],
+      ["el/la contador/a", "der/die Buchhalter/in"],
+      ["ir corriendo a", "hineilen"],
+      ["la reunión", "das Meeting"],
+      ["agotado/-a", "erschöpft"],
+      ["satisfecho/-a", "zufrieden"],
+    ],
+  },
+  {
+    gruppe: "Unidad 1B & 1C – Früher",
+    name: "Unidad 1C",
+    woerter: [
+      ["el patio interior", "der Innenhof"],
+      ["en cualquier momento", "jederzeit"],
+      ["hacer una cita", "einen Termin ausmachen"],
+      ["mensual", "monatlich"],
+      ["el asunto", "der Betreff"],
+      ["necesario/-a", "notwendig"],
+      ["el sofá cama", "das Schlafsofa"],
+      ["cómodo/-a", "bequem"],
+      ["la limpieza", "die Reinigung"],
+      ["mandar", "schicken"],
+      ["la niñez", "die Kindheit"],
+    ],
+  },
+
+  // ================= UNIDAD 2 =================
+  {
+    gruppe: "Unidad 2 – Kindheit & Märchen",
+    name: "Unidad 2: Kindheit & Spiele",
+    woerter: [
+      ["el recuerdo", "die Erinnerung"],
+      ["la infancia", "die Kindheit"],
+      ["los coches de carrera", "die Rennautos"],
+      ["jugar al escondite", "Verstecken spielen"],
+      ["construir", "bauen"],
+      ["la cabaña", "die Hütte"],
+      ["la rayuela", "Himmel und Hölle"],
+      ["la plastilina", "die Knetmasse"],
+      ["la pelota", "der Ball"],
+      ["saltar a la cuerda", "Seil springen"],
+      ["la muñeca", "die Puppe"],
+      ["el juguete", "das Spielzeug"],
+      ["favorito/-a", "Lieblings-"],
+      ["recordar (o>ue)", "sich erinnern an"],
+      ["la partida", "die Runde"],
+      ["los lápices", "die Buntstifte"],
+      ["la pieza de Lego", "der Legostein"],
+    ],
+  },
+  {
+    gruppe: "Unidad 2 – Kindheit & Märchen",
+    name: "Unidad 2A: Rotkäppchen",
+    woerter: [
+      ["Érase una vez…", "Es war einmal …"],
+      ["el cuento", "das Märchen"],
+      ["la versión", "die Fassung, Version"],
+      ["Caperucita Roja", "Rotkäppchen"],
+      ["el sombrerito", "das Hütchen"],
+      ["la cabeza", "der Kopf"],
+      ["un día", "eines Tages"],
+      ["la fiebre", "das Fieber"],
+      ["la cesta", "der Korb"],
+      ["ten cuidado", "sei vorsichtig"],
+      ["el cuidado", "die Vorsicht"],
+      ["el lobo", "der Wolf"],
+      ["enseguida", "gleich, sofort"],
+      ["pasar por ahí", "dort entlanggehen"],
+      ["de repente", "plötzlich"],
+      ["el/la abuelito/-a", "Opa / Oma"],
+      ["mientras", "während"],
+      ["recoger", "hier: pflücken"],
+      ["la margarita", "die Margerite, das Gänseblümchen"],
+      ["correr", "laufen, rennen"],
+      ["tocar (a la puerta)", "(an die Tür) klopfen"],
+      ["ya no", "nicht mehr"],
+      ["notar", "bemerken"],
+      ["inmediatamente", "unverzüglich, sofort"],
+      ["comerse", "aufessen, verschlingen"],
+      ["todo/-a entero/-a", "ganz und gar"],
+      ["entero/-a", "ganz, vollständig"],
+      ["hace", "vor (zeitlich)"],
+      ["desde lejos", "von weitem"],
+      ["aun", "sogar, selbst"],
+      ["reconocer (c>zc)", "wiedererkennen"],
+      ["el revólver", "der Revolver"],
+      ["el fondo", "der Boden, Grund"],
+      ["disparar", "schießen, abdrücken"],
+      ["matar", "töten"],
+      ["la moraleja", "die Moral"],
+      ["Y colorín colorado, este cuento se ha acabado.", "Und wenn sie nicht gestorben sind, dann leben sie noch heute."],
+    ],
+  },
+  {
+    gruppe: "Unidad 2 – Kindheit & Märchen",
+    name: "Unidad 2A: Anekdoten & Friseur",
+    woerter: [
+      ["la viñeta", "das Bild"],
+      ["poner en orden", "ordnen"],
+      ["la anécdota", "die Anekdote"],
+      ["acercarse", "sich nähern"],
+      ["la prohibición de fumar", "das Rauchverbot"],
+      ["coger de la mano", "an der Hand nehmen"],
+      ["fumar", "rauchen"],
+      ["echarse a reír", "loslachen"],
+      ["sentirse", "sich fühlen"],
+      ["tener importancia", "von Bedeutung sein, wichtig sein"],
+      ["el aspecto", "das Aussehen"],
+      ["el carácter", "der Charakter, das Wesen"],
+      ["la peluquería", "der Friseur(salon)"],
+      ["cortar", "schneiden"],
+      ["las tijeras", "die Schere"],
+      ["el espejo", "der Spiegel"],
+      ["cortarse el pelo", "sich die Haare schneiden lassen"],
+      ["sentarse (e>ie)", "sich setzen"],
+      ["distinto/-a", "verschieden"],
+      ["mirarse", "sich anschauen"],
+      ["terminar", "beenden"],
+      ["estar listo/-a", "fertig sein"],
+      ["pedir perdón", "sich entschuldigen"],
+      ["sonreír", "lächeln"],
+      ["importar", "hier: etwas ausmachen"],
+      ["parecer (c>zc)", "aussehen wie, ähneln"],
+      ["la compensación", "der Ausgleich"],
+    ],
+  },
+  {
+    gruppe: "Unidad 2 – Kindheit & Märchen",
+    name: "Unidad 2A: Spielzeug & Umwelt",
+    woerter: [
+      ["el juguete de madera", "das Holzspielzeug"],
+      ["preocuparse", "sich kümmern, sich Sorgen machen"],
+      ["el medio ambiente", "die Umwelt"],
+      ["tener en cuenta", "bedenken, beachten"],
+      ["la huella ecológica", "der ökologische Fußabdruck"],
+      ["el consumo", "der Konsum"],
+      ["nostálgico/-a", "nostalgisch"],
+      ["la madera", "das Holz"],
+      ["el latón", "das Zinn"],
+      ["los bloques de construcción", "die Bausteine"],
+      ["la tela", "der Stoff"],
+      ["los vecinos", "die Nachbarn"],
+      ["las canicas", "die Murmeln"],
+      ["la peonza", "der Kreisel"],
+      ["aburrirse", "sich langweilen"],
+      ["el escaparate", "das Schaufenster"],
+      ["enseñar", "zeigen, weisen, lehren"],
+      ["sacar", "rausholen"],
+      ["la caja de cartón", "die Kartonschachtel"],
+      ["la decepción", "die Enttäuschung"],
+      ["enfadarse", "sich ärgern"],
+      ["agradecer", "sich bedanken"],
+      ["reciclar", "recyceln, wiederverwerten"],
+      ["reutilizar", "wiederverwenden"],
+      ["reducir", "verringern, reduzieren"],
+      ["reciclable", "wiederverwertbar"],
+      ["la escuela primaria", "die Grundschule"],
+      ["las espinacas", "der Spinat"],
+    ],
+  },
+  {
+    gruppe: "Unidad 2 – Kindheit & Märchen",
+    name: "Unidad 2B: Erfindungen & Formen",
+    woerter: [
+      ["el invento", "die Erfindung"],
+      ["inspirarse", "sich inspirieren lassen"],
+      ["diseñar", "entwerfen"],
+      ["el oso de peluche", "der Teddybär"],
+      ["el futbolín", "der Tischfußball"],
+      ["gracias a", "dank"],
+      ["el chupa chups", "der Lutscher"],
+      ["añadir", "hinzufügen"],
+      ["el palo", "der Stiel"],
+      ["el caramelo", "das Bonbon"],
+      ["por casualidad", "durch Zufall, zufällig"],
+      ["la tableta", "das Tablet"],
+      ["las nuevas tecnologías (NNTT)", "neue Medien, neue Informationstechnologien"],
+      ["las redes sociales (RRSS)", "soziale Netzwerke"],
+      ["el periódico digital", "die Online-Zeitung"],
+      ["la videollamada", "der Videoanruf"],
+      ["el metal", "das Metall"],
+      ["el vidrio", "das Glas"],
+      ["redondo/-a", "rund"],
+      ["cuadrado/-a", "quadratisch"],
+      ["triangular", "dreieckig"],
+      ["rectangular", "rechteckig"],
+      ["ovalado/-a", "oval"],
+      ["divertirse (e>ie)", "sich amüsieren"],
+      ["servir (e>i)", "dienen, nutzen"],
+      ["alimentarse", "sich ernähren"],
+      ["el tamaño", "die Größe"],
+      ["el reflejo", "das Spiegelbild"],
+      ["los botones", "die Knöpfe"],
+    ],
+  },
+  {
+    gruppe: "Unidad 2 – Kindheit & Märchen",
+    name: "Unidad 2C: Die drei kleinen Schweinchen",
+    woerter: [
+      ["tratar de + inf.", "versuchen zu + Inf."],
+      ["el cazador", "der Jäger"],
+      ["el estómago", "der Magen"],
+      ["la piedra", "der Stein"],
+      ["tener sed", "Durst haben"],
+      ["pesar", "wiegen"],
+      ["caer(se)", "hinfallen"],
+      ["el pozo", "der Brunnen"],
+      ["el cerdito", "das Ferkel"],
+      ["perezoso/-a", "faul"],
+      ["escaparse", "fliehen"],
+      ["la paja", "das Stroh"],
+      ["el ladrillo", "der Ziegel"],
+      ["soplar", "blasen"],
+      ["derribar", "umstürzen"],
+    ],
+  },
+  {
+    gruppe: "Unidad 2 – Kindheit & Märchen",
+    name: "Arbeitsblatt: Märchen",
+    woerter: [
+      ["el cuento (de hadas)", "das Märchen, die Geschichte"],
+      ["el príncipe / la princesa", "Prinz / Prinzessin"],
+      ["el rey / la reina", "König / Königin"],
+      ["el hada (f.)", "die Fee"],
+      ["el mago / la maga", "Zauberer / Zauberin"],
+      ["la bruja", "die Hexe"],
+      ["el personaje", "die Figur"],
+      ["el miedo / tener miedo de", "die Angst / Angst haben vor"],
+      ["disfrazarse de", "sich verkleiden als"],
+      ["dibujar", "zeichnen"],
+      ["érase una vez", "es war einmal"],
+      ["un día", "eines Tages"],
+      ["de pequeño/-a", "als Kind"],
+      ["el castillo", "das Schloss"],
+      ["el bosque", "der Wald"],
+      ["el lobo", "der Wolf"],
+      ["el dragón", "der Drache"],
+      ["el caballero", "der Ritter"],
+      ["el gigante", "der Riese"],
+      ["el final feliz", "das Happy End"],
+      ["creer en", "glauben an"],
+      ["contar", "erzählen"],
+      ["dormirse", "einschlafen"],
+      ["de repente", "plötzlich"],
+      ["entonces", "dann, da"],
+      ["alguna vez", "schon einmal"],
+    ],
+  },
+  {
+    gruppe: "Unidad 2 – Kindheit & Märchen",
+    name: "Arbeitsblatt: Materialien",
+    woerter: [
+      ["la madera", "das Holz"],
+      ["el metal", "das Metall"],
+      ["el hierro", "das Eisen"],
+      ["el plástico", "der Kunststoff"],
+      ["el vidrio / el cristal", "das Glas"],
+      ["la piedra", "der Stein"],
+      ["la cerámica", "die Keramik"],
+      ["el oro", "das Gold"],
+      ["el papel", "das Papier"],
+      ["el cartón", "der Karton, die Pappe"],
+      ["la tela", "der Stoff"],
+      ["el algodón", "die Baumwolle"],
+      ["la lana", "die Wolle"],
+      ["el cuero / la piel", "das Leder"],
+      ["la goma", "der Gummi"],
+      ["la plata", "das Silber"],
+    ],
+  },
+  {
+    gruppe: "Unidad 2 – Kindheit & Märchen",
+    name: "Arbeitsblatt: Eigenschaften",
+    woerter: [
+      ["duro/-a", "hart"],
+      ["blando/-a", "weich"],
+      ["ligero/-a", "leicht"],
+      ["pesado/-a", "schwer"],
+      ["transparente", "durchsichtig"],
+      ["resistente", "widerstandsfähig, stabil"],
+      ["frágil", "zerbrechlich"],
+      ["flexible", "biegsam"],
+      ["natural", "natürlich"],
+      ["artificial", "künstlich"],
+      ["barato/-a", "billig"],
+      ["caro/-a", "teuer"],
     ],
   },
 ];
@@ -283,12 +732,23 @@ function renderHome() {
   const box = $("lists");
   box.innerHTML = "";
   const total = LISTEN.reduce((n, l) => n + l.woerter.length, 0);
-  if (LISTEN.length > 1) box.appendChild(listButton("🎲 Alle mischen", total, -1, true));
-  LISTEN.forEach((l, i) => box.appendChild(listButton(l.name, l.woerter.length, i, false)));
+  if (LISTEN.length > 1) box.appendChild(listButton("🎲 Alles für die SA", total, -1, true));
+  let last = null;
+  LISTEN.forEach((l, i) => {
+    if (l.gruppe && l.gruppe !== last) {
+      last = l.gruppe;
+      const h = document.createElement("h2");
+      h.textContent = l.gruppe;
+      box.appendChild(h);
+      const g = LISTEN.filter((x) => x.gruppe === l.gruppe);
+      if (g.length > 1) box.appendChild(listButton("🎲 Ganze Unidad mischen", g.reduce((n, x) => n + x.woerter.length, 0), "g:" + l.gruppe, false, true));
+    }
+    box.appendChild(listButton(l.name, l.woerter.length, i, false));
+  });
 }
-function listButton(name, count, idx, all) {
+function listButton(name, count, idx, all, group) {
   const b = document.createElement("button");
-  b.className = "list-btn" + (all ? " all" : "");
+  b.className = "list-btn" + (all ? " all" : "") + (group ? " group" : "");
   let rec = "";
   if (mode === "match" && timed) {
     const t = localStorage.getItem("vok-time-" + idx);
@@ -317,6 +777,11 @@ $("modeToggle").onclick = (e) => {
   mode = m; localStorage.setItem("vok-mode", m); renderHome();
 };
 
+function getWords(idx) {
+  if (idx === -1) return LISTEN.flatMap((l) => l.woerter);
+  if (typeof idx === "string") return LISTEN.filter((l) => "g:" + l.gruppe === idx).flatMap((l) => l.woerter);
+  return LISTEN[idx].woerter;
+}
 function startRound(idx) {
   if (mode === "match") startMatch(idx); else startQuiz(idx);
 }
@@ -324,7 +789,7 @@ function startRound(idx) {
 // ---------- Paare finden ----------
 const SLOTS = 5;
 function startMatch(idx) {
-  const words = idx === -1 ? LISTEN.flatMap((l) => l.woerter) : LISTEN[idx].woerter;
+  const words = getWords(idx);
   state = {
     idx, total: words.length, solved: 0, firstTryRight: 0, wrong: new Map(), streak: 0,
     pending: shuffle(words).map((w) => ({ w, missed: false })),
@@ -406,8 +871,9 @@ function refill(force) {
 function drawTile(side, i, isNew) {
   const t = tileEl(side, i);
   const p = state[side][i];
-  t.className = "tile" + (p ? (isNew ? " new" : "") : " empty");
-  t.textContent = p ? p.w[side === "L" ? 0 : 1] : "";
+  const txt = p ? p.w[side === "L" ? 0 : 1] : "";
+  t.className = "tile" + (p ? (isNew ? " new" : "") : " empty") + (txt.length > 40 ? " xlong" : txt.length > 20 ? " long" : "");
+  t.textContent = txt;
 }
 
 function tapTile(side, i) {
@@ -458,7 +924,7 @@ $("quitBtn2").onclick = () => { stopTimer(); renderHome(); show("home"); };
 
 // ---------- Eins aus vier ----------
 function startQuiz(idx) {
-  const words = idx === -1 ? LISTEN.flatMap((l) => l.woerter) : LISTEN[idx].woerter;
+  const words = getWords(idx);
   const pool = LISTEN.flatMap((l) => l.woerter); // für falsche Antworten, falls Liste klein
   state = {
     idx, words, pool,
@@ -483,7 +949,9 @@ function nextQuestion() {
 
   // 3 falsche Antworten suchen (erst aus der Liste, dann aus allen)
   const key = askEs ? 1 : 0;
-  const others = (src) => shuffle([...new Set(src.map((w) => w[key]))].filter((x) => x !== right));
+  const qKey = askEs ? 0 : 1;
+  // Wörter mit derselben Frage (z.B. zweimal "Kindheit") sind auch richtig -> nicht als falsche Antwort nehmen
+  const others = (src) => shuffle([...new Set(src.filter((w) => w[qKey] !== question).map((w) => w[key]))].filter((x) => x !== right));
   let wrongs = others(state.words).slice(0, 3);
   if (wrongs.length < 3) wrongs = [...new Set([...wrongs, ...others(state.pool)])].slice(0, 3);
   const options = shuffle([right, ...wrongs]);
@@ -491,6 +959,7 @@ function nextQuestion() {
   $("qLabel").textContent = askEs ? "Was heißt auf Deutsch …" : "Was heißt auf Spanisch …";
   const qw = $("qWord");
   qw.textContent = question;
+  qw.classList.toggle("long", question.length > 22);
   qw.classList.remove("enter"); void qw.offsetWidth; qw.classList.add("enter");
   $("retryTag").classList.toggle("hidden", !item.retry);
   $("speakBtn").classList.toggle("hidden", !("speechSynthesis" in window));
@@ -501,7 +970,7 @@ function nextQuestion() {
   box.innerHTML = "";
   options.forEach((opt) => {
     const b = document.createElement("button");
-    b.className = "answer";
+    b.className = "answer" + (opt.length > 28 ? " long" : "");
     b.textContent = opt;
     b.onclick = () => choose(b, opt === right, right, item);
     box.appendChild(b);
